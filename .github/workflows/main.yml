@@ -1,0 +1,31 @@
+name: Auto Commit
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  auto-commit:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Configure Git
+        run: |
+          git config user.name "sallbull"
+          git config user.email "sallbull@gmail.com"
+      
+      - name: Make changes
+        run: |
+          echo "Auto commit at $(date) ${{ github.actor }}" >> AUTO_COMMIT.txt
+      
+      - name: Commit and push
+        run: |
+          git add .
+          git commit -m "Auto commit from bot" || exit 0
+          git push

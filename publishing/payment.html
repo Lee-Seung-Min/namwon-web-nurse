@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ko">
+<head>
+    <title>스마트경로당 - 도우미</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="language" content="ko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="resource/css/style.css" />
+
+    <!-- Grid.js -->
+    <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+
+    <!-- vanilajs-datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/js/datepicker-full.min.js"></script>
+
+</head>
+
+<body>
+    <div class="header-set">
+        <header>
+            <div class="logo" onclick="location.href='./dashboard.html'"></div>
+            <nav>
+                <ul>
+                    <li onclick="location.href='./dashboard.html';">
+                        <h6>대시보드</h6>
+                    </li>
+                    <li onclick="location.href='./senior.html';">
+                        <h6>어르신 관리</h6>
+                    </li>
+                    <li onclick="location.href='./schedule.html';">
+                        <h6>진료 관리</h6>
+                    </li>
+                    <li onclick="location.href='./prescription.html';">
+                        <h6>처방 관리</h6>
+                    </li>
+                    <li class="active" onclick="location.href='./payment.html';">
+                        <h6>결제 관리</h6>
+                    </li>
+                </ul>
+            </nav>
+            <div class="info-set">
+                <span class="text-lg text-bold"><span class="text-blue">이춘삼</span> 방문 간호사</span>
+                <i class="ico-setting" onclick="location.href='./setting.html'"></i>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="payment-set">
+            <div class="search-set" id="searchSet">
+                <div class="input-group-set">
+                    <div class="input-set">
+                        <label>기관명 또는 이름</label>
+                        <input type="text">
+                    </div>
+                    <div class="select-set">
+                        <label>읍면동</label>
+                        <select>
+                            <option value="">전체</option>
+                        </select>
+                    </div>
+                    <div class="select-set">
+                        <label>경로당</label>
+                        <select>
+                            <option value="">전체</option>
+                        </select>
+                    </div>
+                    <div class="select-set">
+                        <label>정렬기준</label>
+                        <select>
+                            <option value="">이름순</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group-set">
+                    <div class="select-set">
+                        <label>결제상태</label>
+                        <select>
+                            <option value="">전체</option>
+                        </select>
+                    </div>
+                    <div class="date-set">
+                        <label>요청시간</label>
+                        <input type="text" class="bg-ico-calendar">
+                        <span>~</span>
+                        <input type="text" class="bg-ico-calendar">
+                    </div>
+                </div>
+            </div>
+            <div class="button-set">
+                <button class="btn-white btn-lg" onclick="document.querySelectorAll('#searchSet :is(input, select)').forEach(el => el.value = '');">초기화</button>
+                <button class="btn-lg">검색</button>
+            </div>
+            <div class="grid-set tr-no-border">
+                <div class="grid" id="grid1"></div>
+                <div class="grid-footer"><a href="#">더보기</a></div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="dialog-set no-pd md-lg" id="paymentDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>결제 상세</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="payment-detail-set">
+                    <div class="title">
+                        <i class="ico-file2"></i>
+                        <span class="text-xl text-bold">진료 정보</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">어르신</div>
+                                    <div class="grid-body">김영희</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">경로당명</div>
+                                    <div class="grid-body">하루 경로당</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 일시</div>
+                                    <div class="grid-body">2025-09-11 11:30</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 병원</div>
+                                    <div class="grid-body">비트병원</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료과</div>
+                                    <div class="grid-body">내과</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">결제 상태</div>
+                                    <div class="grid-body text-blue">결제 대기</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-card"></i>
+                        <span class="text-xl text-bold">결제 정보</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">결제 금액</div>
+                                    <div class="grid-body">20,000원</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">승인번호</div>
+                                    <div class="grid-body">ORD-2025-910-993</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">결제 정보</div>
+                                    <div class="grid-body">카드 결제</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-clip"></i>
+                        <span class="text-xl text-bold">영수증 첨부</span>
+                    </div>
+                    <div class="file-group-set">
+                        <div class="file-set">
+                            <input class="empty" type="text" readonly>
+                            <i class="ico-close" onclick="removeFile(event)"></i>
+                            <div class="button-set">
+                                <button class="btn-white" onclick="addFile(event)">파일 첨부</button>
+                                <i class="ico-plus" onclick="clickPlus(event)"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-set">
+                        <button class="btn-lg" onclick="this.closest('.dialog-set').classList.remove('on');">저장</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        /**
+         * 라이브러리: Grid.js
+         * 홈페이지: https://gridjs.io/docs/install
+         * Nodejs install: npm install gridjs --save
+         **/
+        import {
+            Grid,
+            html
+        } from "https://unpkg.com/gridjs?module";
+
+        const style = {
+            td: { height: '75px' }
+        }
+        new Grid({
+            columns: [{ 
+                name: '결제 요청',
+                width: 100
+            },
+            '위치',
+            '경로당',
+            {
+                name: '이름',
+                width: 80
+            },
+            '내역',
+            '결제 상태',
+            {
+                name: '금액',
+                formatter: (cell) => {
+                    try {
+                        return Number(cell).toLocaleString();
+                    } catch (e) {
+                        return cell;
+                    }
+                }
+            },
+            {
+                name: '상세',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-white btn-sm" onclick="viewDetail()">보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김영희\r\n(1955년생)', '남원약국' ,'결제대기', '20000', '보기' ],
+            ],
+            style
+        },).render(document.getElementById('grid1'));
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: vanillajs-datepicker
+         * 홈페이지: https://mymth.github.io/vanillajs-datepicker
+         * Nodejs install: npm install --save-dev vanillajs-datepicker 
+         **/
+
+         document.querySelectorAll('.bg-ico-calendar').forEach(el => {
+            new Datepicker(el, {
+                autohide: true
+            }); 
+         });
+    </script>
+    
+    <script>
+        /**
+         * 상세 팝업
+         **/
+        const viewDetail = () => {
+            document.querySelector('#paymentDialog').classList.add('on')
+        }
+
+        /**
+         * + 버튼 클릭
+         **/
+        const clickPlus = (e) => {
+            const box = e.target.closest('.file-group-set');
+            const fileSet = document.createElement('div');
+
+            fileSet.classList.add('file-set');
+            fileSet.innerHTML = `
+                <input class="empty" type="text" readonly>
+                <i class="ico-close" onclick="removeFile(event)"></i>
+                <div class="button-set">
+                    <button class="btn-white" onclick="addFile(event)">파일 첨부</button>
+                    <i class="ico-plus" onclick="clickPlus(event)"></i>
+                    <i class="ico-minus" onclick="clickMinus(event)"></i>
+                </div>
+
+            `;
+
+            box.append(fileSet);
+        }
+
+        /**
+         * - 버튼 클릭
+         **/
+        const clickMinus = (e) => {
+            e.target.closest('.file-set')?.remove();
+        }
+
+
+        /**
+         * 파일 추가 
+         **/
+        const addFile = (e) => {
+            const button = e.target;
+            const file = document.createElement('input');
+            file.type = 'file';
+            file.onchange = e => {
+                const { files } = e.target;
+
+                if (!files[0]) {
+                    return;
+                }
+
+                button.closest('.file-set').querySelector('input').value = files[0].name;
+                button.closest('.file-set').querySelector('input').classList.remove('empty');
+                button.closest('.file-set').querySelector('input').classList.add('bg-ico-file');
+            }
+
+            file.click();
+        }
+
+        /**
+         * 파일 제거
+         **/
+        const removeFile = e => {
+            e.target.previousElementSibling.value = '';
+            e.target.previousElementSibling.classList.add('empty');
+            e.target.previousElementSibling.classList.remove('bg-ico-file');
+        }
+    </script>
+</body>
+</html>

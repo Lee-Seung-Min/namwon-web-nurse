@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ko">
+<head>
+    <title>스마트경로당 - 도우미</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="language" content="ko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="resource/css/style.css" />
+
+    <!-- Grid.js -->
+    <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+
+    <!-- FullCalendar -->
+     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+
+    <!-- vanilajs-datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/js/datepicker-full.min.js"></script>
+
+    <!-- chartjs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="header-set">
+        <header>
+            <div class="logo" onclick="location.href='./dashboard.html'"></div>
+            <nav>
+                <ul>
+                    <li onclick="location.href='./dashboard.html';">
+                        <h6>대시보드</h6>
+                    </li>
+                    <li onclick="location.href='./senior.html';">
+                        <h6>어르신 관리</h6>
+                    </li>
+                    <li class="active" onclick="location.href='./schedule.html';">
+                        <h6>진료 관리</h6>
+                    </li>
+                    <li onclick="location.href='./prescription.html';">
+                        <h6>처방 관리</h6>
+                    </li>
+                    <li onclick="location.href='./payment.html';">
+                        <h6>결제 관리</h6>
+                    </li>
+                </ul>
+            </nav>
+            <div class="info-set">
+                <span class="text-lg text-bold"><span class="text-blue">이춘삼</span> 방문 간호사</span>
+                <i class="ico-setting" onclick="location.href='./setting.html'"></i>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="schedule-set">
+            <div class="search-set" id="searchSet">
+                <div class="input-group-set">
+                    <div class="input-set">
+                        <label>이름</label>
+                        <input type="text" value="">
+                    </div>
+                    <div class="select-set">
+                        <label>읍면동</label>
+                        <select>
+                            <option value="">전체</option>
+                        </select>
+                    </div>
+                    <div class="select-set">
+                        <label>경로당</label>
+                        <select>
+                            <option value="">전체</option>
+                        </select>
+                    </div>
+                    <div class="select-set">
+                        <label>정렬기준</label>
+                        <select>
+                            <option value="">이름순</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group-set">
+                    <div class="select-set">
+                        <label>정렬기준</label>
+                        <select>
+                            <option value="">이름순</option>
+                        </select>
+                    </div>
+                    <div class="date-set">
+                        <label>진료기간</label>
+                        <input type="text" class="bg-ico-calendar">
+                        <span>~</span>
+                        <input type="text" class="bg-ico-calendar">
+                    </div>
+                </div>
+            </div>
+            <div class="button-set">
+                <button class="btn-white btn-lg" onclick="document.querySelectorAll('#searchSet :is(input, select)').forEach(el => el.value = '');">초기화</button>
+                <button class="btn-lg">검색</button>
+            </div>
+            <div class="grid-set tr-no-border">
+                <div class="button-set">
+                    <button class="btn-sm" onclick="location.href='./reservation_1.html';">신규 예약</button>
+                </div>
+                <div class="grid" id="grid1"></div>
+                <div class="grid-footer"><a href="#">더보기</a></div>
+            </div>
+        </div>
+    </main>
+    
+    <div class="dialog-set md-lg no-pd bg-dark" id="detailDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>진료 상세 정보</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="schedule-detail-set">
+                    <div class="title">
+                        <i class="ico-file2"></i>
+                        <span class="text-xl">진료 정보</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 일시</div>
+                                    <div class="grid-body">2025-09-08 12:00 ~ 12:00</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 상태</div>
+                                    <div class="grid-body"><span class="text-blue">결제</span></div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">병원명</div>
+                                    <div class="grid-body">비트의원</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">진료과</div>
+                                    <div class="grid-body">내과</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">담당의사</div>
+                                    <div class="grid-body">김의사</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">진료비</div>
+                                    <div class="grid-body">40,000</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">접수 메모</div>
+                                    <div class="grid-body">밤새 열이 40도를 넘었습니다</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">복약 정보</div>
+                                    <div class="grid-body">아스피린 두알 매일 복용중</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 조력자</div>
+                                    <div class="grid-body">마경미(010-1234-5678)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-file2"></i>
+                        <span class="text-xl">진료 메모</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data  no-head">
+                                    <div class="grid-body">혈압 160/95mmHg로 측정됨. 생활습관 개선 및 저염식 권장. 2주 후 재측정 예정.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-clip"></i>
+                        <span class="text-xl">처방전</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">처방전</div>
+                                    <div class="grid-body">
+                                        <span class="w-1">발급 2025-07-20</span>
+                                        <div class="button-set">
+                                            <button class="btn-dark btn-sm">보기</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-clip"></i>
+                        <span class="text-xl">제증명 서류</span>
+                    </div>
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진단서</div>
+                                    <div class="grid-body">
+                                        <span class="w-1">발급 2025-07-20</span>
+                                        <div class="button-set">
+                                            <button class="btn-dark btn-sm">다운로드</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료확인서</div>
+                                    <div class="grid-body">
+                                        <span class="w-1">발급 2025-07-20</span>
+                                        <div class="button-set">
+                                            <button class="btn-dark btn-sm">다운로드</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        /**
+         * 라이브러리: Grid.js
+         * 홈페이지: https://gridjs.io/docs/install
+         * Nodejs install: npm install gridjs --save
+         **/
+        import {
+            Grid,
+            html
+        } from "https://unpkg.com/gridjs?module";
+
+        const style = {}
+        new Grid({
+            columns: [ 
+            '진료일정', 
+            '읍면동', 
+            '경로당',
+            '이름',
+            '병원',
+            {
+                name: '진료 상태',
+                formatter: (cell) => {
+                    let tag = '';
+                    switch(cell.replaceAll(' ', '')) {
+                        case '예약대기':
+                            tag = 'tag-white';
+                            break;
+                        case '예약확정':
+                            tag = 'tag-red';
+                            break;
+                        case '진료':
+                            tag = 'tag-green'
+                            break;
+                        case '결제':
+                            tag = 'tag-blue';
+                            break;
+                    }
+
+                    return html(`<span class="tag border ${tag}">${cell}</span>`);
+                }
+            },
+            {
+                name: '상세',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white" onclick="openDetailDialog()">보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '2025년\r\n08월 22일', '운봉읍', '하루 경로당', '김영희\r\n(1995년생)', '비트의원', '예약 대기', '보기' ],
+                [ '2025년\r\n08월 22일', '운봉읍', '하루 경로당', '김영희\r\n(1995년생)', '비트의원', '예약 확정', '보기' ],
+                [ '2025년\r\n08월 22일', '운봉읍', '하루 경로당', '김영희\r\n(1995년생)', '비트의원', '진료', '보기' ],
+                [ '2025년\r\n08월 22일', '운봉읍', '하루 경로당', '김영희\r\n(1995년생)', '비트의원', '결제', '보기' ],
+                [ '2025년\r\n08월 22일', '운봉읍', '하루 경로당', '김영희\r\n(1995년생)', '비트의원', '결제', '보기' ],
+            ],
+            style
+        },).render(document.getElementById('grid1'));
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: vanillajs-datepicker
+         * 홈페이지: https://mymth.github.io/vanillajs-datepicker
+         * Nodejs install: npm install --save-dev vanillajs-datepicker 
+         **/
+
+         document.querySelectorAll('.bg-ico-calendar').forEach(el => {
+            new Datepicker(el, {
+                autohide: true
+            }); 
+         });
+    </script>
+
+    <script>
+        /**
+         * 어르신 상세 다이얼로그
+         **/
+        const openDetailDialog = () => {
+            document.querySelector('#detailDialog').classList.add('on');
+        }
+    </script>
+</body>
+</html>

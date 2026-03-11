@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ko">
+<head>
+    <title>스마트경로당 - 도우미</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="language" content="ko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="resource/css/style.css" />
+
+    <!-- Grid.js -->
+    <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+
+    <!-- FullCalendar -->
+     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+
+    <!-- vanilajs-datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/js/datepicker-full.min.js"></script>
+
+    <!-- chartjs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="header-set">
+        <header>
+            <div class="logo" onclick="location.href='./dashboard.html'"></div>
+            <nav>
+                <ul>
+                    <li onclick="location.href='./dashboard.html';">
+                        <h6>대시보드</h6>
+                    </li>
+                    <li class="active" onclick="location.href='./senior.html';">
+                        <h6>어르신 관리</h6>
+                    </li>
+                    <li onclick="location.href='./schedule.html';">
+                        <h6>진료 관리</h6>
+                    </li>
+                    <li onclick="location.href='./prescription.html';">
+                        <h6>처방 관리</h6>
+                    </li>
+                    <li onclick="location.href='./payment.html';">
+                        <h6>결제 관리</h6>
+                    </li>
+                </ul>
+            </nav>
+            <div class="info-set">
+                <span class="text-lg text-bold"><span class="text-blue">이춘삼</span> 방문 간호사</span>
+                <i class="ico-setting" onclick="location.href='./setting.html'"></i>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="senior-set">
+            <div class="search-set" id="searchSet">
+                <div class="input-set">
+                    <label>이름</label>
+                    <input type="text" value="">
+                </div>
+                <div class="select-set">
+                    <label>읍면동</label>
+                    <select>
+                        <option value="">전체</option>
+                    </select>
+                </div>
+                <div class="select-set">
+                    <label>경로당</label>
+                    <select>
+                        <option value="">전체</option>
+                    </select>
+                </div>
+                <div class="select-set">
+                    <label>정렬기준</label>
+                    <select>
+                        <option value="">이름순</option>
+                    </select>
+                </div>
+            </div>
+            <div class="button-set">
+                <button class="btn-white btn-lg" onclick="document.querySelectorAll('#searchSet :is(input, select)').forEach(el => el.value = '');">초기화</button>
+                <button class="btn-lg">검색</button>
+            </div>
+            <div class="grid-set tr-no-border">
+                <div class="button-set">
+                    <button class="btn-sm">일괄 등록</button>
+                    <button class="btn-sm" onclick="document.querySelector('#addSeniorDialog').classList.add('on');">신규 등록</button>
+                </div>
+                <div class="grid" id="grid1"></div>
+                <div class="grid-footer"><a href="#">더보기</a></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="dialog-set auto-size no-pd bg-dark" id="seniorDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>2025-12-05</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body no-pd">
+                <div class="senior-dialog-set">
+                    <div class="tab-set" id="tabSet">
+                        <ul class="tab-header">
+                            <li class="active" data-tab="1">기본 정보</li>
+                            <li data-tab="2">생체 데이터</li>
+                            <li data-tab="3">약수령 동의서</li>
+                            <li data-tab="4">결제카드</li>
+                        </ul>
+
+                        <section class="active" data-tab="1">
+                            <div class="button-set">
+                                <button class="btn-sm btn-white">기본 정보 수정</button>
+                            </div>
+                            <div class="div-grid-group-set">
+                                <div class="div-grid-set">
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">이름</div>
+                                            <div class="grid-body">홍길동</div>
+                                        </div>
+                                        <div class="grid-data">
+                                            <div class="grid-head">생년월일</div>
+                                            <div class="grid-body">19650313</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">성별</div>
+                                            <div class="grid-body">남</div>
+                                        </div>
+                                        <div class="grid-data">
+                                            <div class="grid-head">전화번호</div>
+                                            <div class="grid-body">010-8845-5488</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">소속 경로당</div>
+                                            <div class="grid-body">윤봉읍</div>
+                                            <div class="grid-body">하루경로당</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">주소</div>
+                                            <div class="grid-body">서울시 마포구 성산동 233-22 201호</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="div-grid-group-set">
+                                <div class="div-grid-set">
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">의학적<br/>특이사항</div>
+                                            <div class="grid-body">열이 40도로 떨어지지 않음</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">복용중인<br/>약 정보</div>
+                                            <div class="grid-body">아스피린 1알 매일 복용</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="div-grid-group-set">
+                                <div class="div-grid-set">
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">보호자 이름</div>
+                                            <div class="grid-body">이인성</div>
+                                        </div>
+                                        <div class="grid-data">
+                                            <div class="grid-head">보호자와의<br/>관계</div>
+                                            <div class="grid-body">자녀</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">보호자<br/>연락처</div>
+                                            <div class="grid-body">010-8845-5488</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                        
+                        <section data-tab="2">
+                            <div class="div-grid-group-set">
+                                <div class="div-grid-set">
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">측정일</div>
+                                            <div class="grid-body">2025-08-15</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">혈압</div>
+                                            <div class="grid-body">118/75 mmHg (맥박 68bpm)</div>
+                                        </div>
+                                        <div class="grid-data">
+                                            <div class="grid-head">혈당</div>
+                                            <div class="grid-body">85 mg/dL (최근 7일 평균 87)</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">체중</div>
+                                            <div class="grid-body">55.2kg (최근 변화 -0.3kg)</div>
+                                        </div>
+                                        <div class="grid-data">
+                                            <div class="grid-head">BMI</div>
+                                            <div class="grid-body">21.6 kg/m2 (상태: 정상)</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">산소포화도</div>
+                                            <div class="grid-body">98%</div>
+                                        </div>
+                                    </div>
+                                    <div class="grid-row">
+                                        <div class="grid-data">
+                                            <div class="grid-head">체온</div>
+                                            <div class="grid-body">36.4℃</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-set">
+                                <div class="chart-header-set">
+                                    <div class="button-set" id="chartBtn">
+                                        <button class="active">혈압</button>
+                                        <button>혈당</button>
+                                        <button>산소포화도</button>
+                                        <button>BMI</button>
+                                        <button>몸무게</button>
+                                        <button>체온</button>
+                                    </div>
+                                    <div class="select-set sm">
+                                        <select>
+                                            <option>최근 3개월</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <canvas class="chart" id="chart"></canvas>
+                            </div>
+                        </section>
+
+                        <section data-tab="3">
+                            <div class="grid-set">
+                                <div class="grid" id="grid2"></div>
+                            </div>
+                        </section>
+
+                        <section data-tab="4">
+                            <div class="card-manage-set">
+                                <div class="header">
+                                    <span class="text-bold">등록되어 있는 카드</span>
+                                    <div class="button-set">
+                                        <button class="btn-white btn-sm">카드 추가</button>
+                                    </div>
+                                </div>
+                                <div class="card-info-set">
+                                    <div class="info">
+                                        <div class="type">
+                                            <span>KB 국민카드</span>
+                                            <div class="sub-info">
+                                                <span>내가 사용</span>
+                                                <span class="tag border tag-red">결제 카드</span>
+                                            </div>
+                                        </div>
+                                        <span>681*</span>
+                                    </div>
+                                    <div class="action">
+                                        <a href="#">삭제</a>
+                                    </div>
+                                </div>
+                                <div class="card-info-set">
+                                    <div class="info">
+                                        <div class="type">
+                                            <span>KB 국민카드</span>
+                                            <div class="sub-info">
+                                                <span>내가 사용</span>
+                                            </div>
+                                        </div>
+                                        <span>681*</span>
+                                    </div>
+                                    <div class="action">
+                                        <a href="#">결제 카드로 변경</a>
+                                        <a href="#">삭제</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+    <div class="dialog-set lg no-pd bg-dark" id="addSeniorDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>어르신 정보</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="add-senior-set">
+                    <div class="input-group-set">
+                        <div class="input-set required">
+                            <label>이름</label>
+                            <input type="text">
+                        </div>
+                        <div class="input-set required">
+                            <label>비밀번호</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="input-group-set">
+                        <div class="input-set required">
+                            <label>생년월일</label>
+                            <input type="text">
+                        </div>
+                        <div class="select-set required">
+                            <label>성별 선택</label>
+                            <select>
+                                <option>선택</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group-set">
+                        <div class="input-set required">
+                            <label>이름</label>
+                            <input type="text">
+                        </div>
+                        <div class="input-set required">
+                            <label>비밀번호</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="address-set">
+                        <label>주소</label>
+                        <input type="text">
+                        <div class="button-set">
+                            <button class="btn-dark">우편번호 검색</button>
+                        </div>
+                        <input type="text">
+                        <input type="text">
+                    </div>
+                    <div class="line"></div>
+                    <div class="title">
+                        <i class="ico-heart"></i>
+                        <span class="text-lg text-bold">보호자 정보</span>
+                    </div>
+                    <div class="input-group-set">
+                        <div class="input-set">
+                            <label>이름</label>
+                            <input type="text">
+                        </div>
+                        <div class="input-set">
+                            <label>관계</label>
+                            <input type="text">
+                        </div>
+                        <div class="input-set">
+                            <label>전화번호</label>
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="line"></div>
+                    <div class="title">
+                        <i class="ico-memo"></i>
+                        <span class="text-lg text-bold">의학적 특이사항</span>
+                        <span class="text-sm">낙상위험, 시각장애, 청각장애, 복용보조필요, 치매/인지 저하, 알레르기 있음</span>
+                    </div>
+                    <div class="input-group-set">
+                        <div class="input-set">
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="title">
+                        <i class="ico-medical"></i>
+                        <span class="text-lg text-bold">복용중인 약</span>
+                    </div>
+                    <div class="input-group-set">
+                        <div class="input-set">
+                            <input type="text">
+                        </div>
+                    </div>
+                    <div class="button-set">
+                        <button class="btn-lg" onclick="this.closest('.dialog-set').classList.remove('on');">저장</button>
+                    </div>
+                    <div class="floating-set" onclick="this.closest('.dialog-set').classList.remove('on');">
+                        <h6>저장</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        /**
+         * 라이브러리: Grid.js
+         * 홈페이지: https://gridjs.io/docs/install
+         * Nodejs install: npm install gridjs --save
+         **/
+        import {
+            Grid,
+            html
+        } from "https://unpkg.com/gridjs?module";
+
+        const style = {}
+        new Grid({
+            columns: [ 
+            '경로당', 
+            '이름', 
+            '생년월일',
+            '성별',
+            '전화번호',
+            {
+                name: '상세',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white" onclick="openSeniorDialog()">보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+                [ '운동읍 소석', '김철수', '1955-05-22', '남', '010-1232-2323', '보기' ],
+            ],
+            style
+        },).render(document.getElementById('grid1'));
+
+        new Grid({
+            columns: [ 
+            '이름', 
+            '관계', 
+            '연락처',
+            '위임일',
+            {
+                name: '동의서',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white">보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+                [ '홍길동', '방문간호사', '010-9232-2322', '2025.02.11', '보기' ],
+            ],
+            style
+        },).render(document.getElementById('grid2'));
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: chart.js
+         * 홈페이지: https://www.chartjs.org/
+         * Nodejs install: npm install chart.js
+         **/
+
+        // 예시 데이터 (원하는 값으로 교체하세요)   
+        const labels = [ '2025-11-01', '2025-11-02', '2025-11-03', '2025-11-04', '2025-11-05', '2025-11-06', '2025-11-07' ];
+        const values  = [120, 118, 122, 126, 121, 119, 123];
+
+        // 공통 색상
+        const lineColor = "#3B82F6";       // 파란 라인
+        const gridColor = "rgba(0,0,0,0.08)"; // 옅은 점선
+
+        const initChart = () => {
+            new Chart(document.getElementById('chart'), {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                    label: "혈압",
+                    data: values,
+                    borderColor: lineColor,
+                    backgroundColor: lineColor,
+                    borderWidth: 4,
+                    tension: 0.35,            // 라인 부드럽게
+                    pointBackgroundColor: lineColor,
+                    pointBorderColor: 'rgba(255,255,255,1)',
+                    pointBorderWidth: 2,
+                    pointRadius: 3,
+                    pointHoverRadius: 5,
+                    pointHitRadius: 10,
+                    fill: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            intersect: false,
+                            mode: "index",
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.parsed.y} mmHg`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            drawOnChartArea: true,
+                            suggestedMin: 100,
+                            suggestedMax: 140,
+                            min: 100,
+                            max: 140,
+                            ticks: {
+                                stepSize: 10
+                            },
+                            title: {
+                                display: true,
+                                text: "혈압 (mmHg)"
+                            },
+                            grid: {
+                                display: true,
+                                color: 'rgba(0,0,0,0.15)', // 충분히 보이는 색
+                                lineWidth: 1, 
+                            }
+                            ,
+                            border: {
+                                dash: [5,5]
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: vanillajs-datepicker
+         * 홈페이지: https://mymth.github.io/vanillajs-datepicker
+         * Nodejs install: npm install --save-dev vanillajs-datepicker 
+         **/
+
+         document.querySelectorAll('.bg-ico-calendar').forEach(el => {
+            new Datepicker(el, {
+                autohide: true
+            }); 
+         });
+    </script>
+
+    <script>
+        /**
+         * 어르신 상세 다이얼로그
+         **/
+        const openSeniorDialog = () => {
+            document.querySelector('#seniorDialog').classList.add('on');
+            initChart();
+        }
+
+        
+        /**
+         * 어르신 상세 다이얼로그 탭 버튼
+         **/
+        document.querySelector('#tabSet .tab-header').onclick = e => {
+            const li = e.target.closest('li');
+
+            if (!li) {
+                return;
+            }
+
+            const { tab: selectTab } = li.dataset;
+
+            li.closest('.tab-header').querySelectorAll('li').forEach(el => el.classList.remove('active'));
+            li.classList.add('active');
+
+            document.querySelectorAll('#tabSet > section').forEach(el => el.classList.remove('active'));
+            document.querySelector(`#tabSet > section[data-tab="${selectTab}"]`).classList.add('active')
+        }
+
+        /**
+         * 생체 데이터 다이얼로그 차트 버튼
+         **/
+        document.querySelector('#chartBtn').onclick = e => {
+            const btn = e.target.closest('button');
+
+            if (!btn) {
+                return;
+            }
+
+            document.querySelectorAll('#chartBtn button').forEach(el => el.classList.remove('active'))
+            btn.classList.add('active');
+
+        }
+    </script>
+</body>
+</html>

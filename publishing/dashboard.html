@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ko">
+<head>
+    <title>스마트경로당 - 도우미</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="language" content="ko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="resource/css/style.css" />
+
+    <!-- Grid.js -->
+    <link href="https://unpkg.com/gridjs/dist/theme/mermaid.min.css" rel="stylesheet" />
+
+    <!-- FullCalendar -->
+     <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.19/index.global.min.js'></script>
+
+    <!-- vanilajs-datepicker -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/css/datepicker.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.3.4/dist/js/datepicker-full.min.js"></script>
+
+    <!-- chartjs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+    <div class="header-set">
+        <header>
+            <div class="logo" onclick="location.href='./dashboard.html'"></div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="location.href='./dashboard.html';">
+                        <h6>대시보드</h6>
+                    </li>
+                    <li onclick="location.href='./senior.html';">
+                        <h6>어르신 관리</h6>
+                    </li>
+                    <li onclick="location.href='./schedule.html';">
+                        <h6>진료 관리</h6>
+                    </li>
+                    <li onclick="location.href='./prescription.html';">
+                        <h6>처방 관리</h6>
+                    </li>
+                    <li onclick="location.href='./payment.html';">
+                        <h6>결제 관리</h6>
+                    </li>
+                </ul>
+            </nav>
+            <div class="info-set">
+                <span class="text-lg text-bold"><span class="text-blue">이춘삼</span> 방문 간호사</span>
+                <i class="ico-setting" onclick="location.href='./setting.html'"></i>
+            </div>
+        </header>
+    </div>
+    <main>
+        <div class="dashboard-set">
+            <div class="summary-set">
+                <div class="title">
+                    <span>경로당</span>
+                    <div class="select-set">
+                        <select>
+                            <option>전체</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="box-set" id="topMenu">
+                    <div class="box active" data-menu="1">
+                        <span class="today">오늘 진료</span>
+                        <h4>3</h4>
+                    </div>
+                    <div class="box" data-menu="2">
+                        <span class="danger">고위험군</span>
+                        <h4>3</h4>
+                    </div>
+                    <div class="box" data-menu="3">
+                        <span class="payment">미결제 진료</span>
+                        <h4>3</h4>
+                    </div>
+                    <div class="box" data-menu="4">
+                        <span class="drug">미수령 처방약</span>
+                        <h4>3</h4>
+                    </div>
+                </div>
+            </div>
+
+            <section data-menu="1" class="active">
+                <div class="tab-set">
+                    <div class="tab-header">
+<!--                         
+                        <div class="date-set active" data-tab="1">
+                            <label>진료기간</label>
+                            <input type="text" class="bg-ico-calendar" placeholder="년-월-일">
+                            <span>~</span>
+                            <input type="text" class="bg-ico-calendar" placeholder="년-월-일">
+                        </div>
+                        <div class="month-set" data-tab="2">
+                            <i class="ico-prev"></i>
+                            <span>12월</span>
+                            <i class="ico-next"></i>
+                        </div> -->
+
+                        <h6>1월</h6>
+
+                        <div class="tab-button-set" id="tabBtn">
+                            <i class="ico-tab-list active" data-tab="1"></i>
+                            <i class="ico-tab-thumb" data-tab="2"></i>
+                        </div>
+                    </div>
+
+                    <section data-tab="1" class="active">
+                        <div class="list-box-set">
+                            <span class="text-bold">오늘(3명)</span>
+                            <div class="grid-set">
+                                <div class="grid" id="grid1"></div>
+                            </div>
+                        </div>
+
+                    </section>
+                    <section data-tab="2">
+                        <div class="thumb-box-set">
+                            <div class="calendar" id="calendar"></div>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section data-menu="2">
+                <div class="dashboard-header-set">
+                    <span>조회 기간 : 2026-09-25 - 2026-10-25</span>
+                </div>
+
+                <div class="danger-user-set">
+                    <span class="text-bold">고위험군 이상치 목록</span>
+                    <div class="grid-set">
+                        <div class="grid" id="grid4"></div>
+                        <div class="grid-footer"><a href="#">더보기</a></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <section data-menu="3">
+                <div class="dashboard-header-set">
+                </div>
+
+                <div class="no-payment-set">
+                    <span class="text-bold">미결제 진료</span>
+                    <div class="payment-box-set">
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">2025-09-05 10:33 진료</span>
+                            </div>
+                            <div class="button-set">
+                                <button class="btn-lg" onclick="goPayment()">바로 결제</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section data-menu="4">
+                <div class="dashboard-header-set">
+                </div>
+
+                <div class="no-payment-set">
+                    <span class="text-bold">미결제 진료</span>
+                    <div class="payment-box-set">
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                        <div class="payment-box" onclick="goCollect()">
+                            <span class="text-xl text-bold">하루 경로당 · 박철수</span>
+                            <div class="info">
+                                <span class="text-gray text-sm">비트의원 · 신경외과 · 박의사</span>
+                                <span class="text-gray text-sm">우리들 약국</span>
+                                <span class="text-gray text-sm">조제 완료2025-09-05 10:33</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="dialog-set no-pd bg-dark" id="detailDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>2025-12-05</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="dashboard-detail-set">
+                    <div class="grid-set tr-no-border">
+                        <div class="grid" id="grid3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+    <div class="dialog-set lg no-pd bg-dark" id="healthDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>생체 데이터 정보</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="user-health-set">
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">측정일</div>
+                                    <div class="grid-body">2025-08-15</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">혈압</div>
+                                    <div class="grid-body">118/75 mmHg (맥박 68 bpm)</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">혈당</div>
+                                    <div class="grid-body">85 mg/dL (최근 7일 평균 87)</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">체중</div>
+                                    <div class="grid-body">55.2 kg (최근 변화 -0.3kg)</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">BMI</div>
+                                    <div class="grid-body">21.6 kg/m2 (상태: 정상)</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">산소포화도</div>
+                                    <div class="grid-body">98%</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">체온</div>
+                                    <div class="grid-body">36.4°C</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-set">
+                        <div class="chart-header-set">
+                            <div class="button-set" id="chartBtn">
+                                <button class="active">혈압</button>
+                                <button>혈당</button>
+                                <button>산소포화도</button>
+                                <button>BMI</button>
+                                <button>몸무게</button>
+                                <button>체온</button>
+                            </div>
+                            <span class="text-gray">최근 3개월</span>
+                        </div>
+                        <canvas class="chart" id="chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <div class="dialog-set no-pd bg-dark" id="paymentDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>결제</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="user-payment-set">
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">경로당</div>
+                                    <div class="grid-body">하루 경로당</div>
+                                </div>
+                                <div class="grid-data">
+                                    <div class="grid-head">이름</div>
+                                    <div class="grid-body">박철수</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 내용</div>
+                                    <div class="grid-body">비트의원 · 신경외과 · 박의사</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">진료 일시</div>
+                                    <div class="grid-body">2025-09-05 10:33</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-set">
+                        <!-- <div class="button-set">
+                            <button class="btn-sm btn-white">카드 추가</button>
+                        </div> -->
+                        <div class="select-set">
+                            <label>신용카드/체크카드</label>
+                            <select>
+                                <option>신한카드 681* (별칭이름)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="button-set">
+                        <button class="btn-lg" onclick="this.closest('.dialog-set').classList.remove('on');">328,000원 결제하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dialog-set no-pd bg-dark" id="collectDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>약 수령 처리</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="user-collect-set">
+                    <div class="div-grid-group-set">
+                        <div class="div-grid-set">
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">대리 수령<br/>환자</div>
+                                    <div class="grid-body">김영희</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">생년월일</div>
+                                    <div class="grid-body">19640214</div>
+                                </div>
+                            </div>
+                            <div class="grid-row">
+                                <div class="grid-data">
+                                    <div class="grid-head">경로당명</div>
+                                    <div class="grid-body">하루 경로당</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="collect-set">
+                        <div class="input-set invalid">
+                            <label>대리수령 PIN 번호를 입력해주세요</label>
+                            <input type="text">
+                            <span class="message">대리수령 PIN 번호가 불일치 합니다</span>
+                        </div>
+                    </div>
+                    <div class="button-set">
+                        <button class="btn-lg">수령 처리</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        /**
+         * 라이브러리: Grid.js
+         * 홈페이지: https://gridjs.io/docs/install
+         * Nodejs install: npm install gridjs --save
+         **/
+        import {
+            Grid,
+            html
+        } from "https://unpkg.com/gridjs?module";
+
+        const style = {}
+        new Grid({
+            columns: [ 
+            '진료시간', 
+            '이름', 
+            '경로당',
+            '병원',
+            '진료과',
+            '담당의사',
+            {
+                name: '상세',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white">보기</button></div>`);
+                }
+            }],
+            data: [
+                ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+                ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+                ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+            ],
+            style
+        },).render(document.getElementById('grid1'));
+
+        // new Grid({
+        //     columns: [ 
+        //     '진료시간', 
+        //     '이름', 
+        //     '경로당',
+        //     '병원',
+        //     '진료과',
+        //     '담당의사',
+        //     {
+        //         name: '상세',
+        //         formatter: (cell) => {
+        //             return html(`<div class="button-set"><button class="btn-sm btn-white">보기</button></div>`);
+        //         }
+        //     }],
+        //     data: [
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //         ['10:20', '김철수(1955년생)', '하루 경로당', '비트의원', '신경외과', '박의사', '보기'],
+        //     ],
+        //     style: { ...style, ...{ th: { display: 'none' }} },
+        // }).render(document.getElementById('grid2'));
+
+        new Grid({
+            columns: [ 
+            '정보1', 
+            '정보2', 
+            '정보3',
+            {
+                name: '상세',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white">상세보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+                [ '10:20\r\n비트의원', '김철수(1955년생)\r\n신경외과', '하루 경로당\r\n박의사', '상세보기' ],
+            ],
+            style: { ...style, ...{ th: { display: 'none' }} },
+        }).render(document.getElementById('grid3'));
+
+        new Grid({
+            columns: [ 
+            '측정일', 
+            '위치', 
+            '경로당',
+            '이름',
+            '고위험군 내용',
+            '현재 수치',
+            '측정 상태',
+            {
+                name: '생체데이터',
+                formatter: (cell) => {
+                    return html(`<div class="button-set"><button class="btn-sm btn-white" onclick="openHealthDialog()">보기</button></div>`);
+                }
+            }],
+            data: [
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김홍희', '혈압 수축', '152\r\nmmHg', '고혈압', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김홍희', '혈압 수축', '152\r\nmmHg', '고혈압', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김홍희', '혈압 수축', '152\r\nmmHg', '고혈압', '보기' ],
+                [ '2025년\r\n08월 22일\r\n10:22', '운봉읍', '하루 경로당', '김홍희', '혈압 수축', '152\r\nmmHg', '고혈압', '보기' ]
+            ],
+            style
+        },).render(document.getElementById('grid4'));
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: chart.js
+         * 홈페이지: https://www.chartjs.org/
+         * Nodejs install: npm install chart.js
+         **/
+
+        // 예시 데이터 (원하는 값으로 교체하세요)   
+        const labels = [ '2025-11-01', '2025-11-02', '2025-11-03', '2025-11-04', '2025-11-05', '2025-11-06', '2025-11-07' ];
+        const values  = [120, 118, 122, 126, 121, 119, 123];
+
+        // 공통 색상
+        const lineColor = "#3B82F6";       // 파란 라인
+        const gridColor = "rgba(0,0,0,0.08)"; // 옅은 점선
+
+        const initChart = () => {
+            new Chart(document.getElementById('chart'), {
+                type: "line",
+                data: {
+                    labels,
+                    datasets: [{
+                    label: "혈압",
+                    data: values,
+                    borderColor: lineColor,
+                    backgroundColor: lineColor,
+                    borderWidth: 4,
+                    tension: 0.35,            // 라인 부드럽게
+                    pointBackgroundColor: lineColor,
+                    pointBorderColor: 'rgba(255,255,255,1)',
+                    pointBorderWidth: 2,
+                    pointRadius: 3,
+                    pointHoverRadius: 5,
+                    pointHitRadius: 10,
+                    fill: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            intersect: false,
+                            mode: "index",
+                            callbacks: {
+                                label: (ctx) => ` ${ctx.parsed.y} mmHg`
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            drawOnChartArea: true,
+                            suggestedMin: 100,
+                            suggestedMax: 140,
+                            min: 100,
+                            max: 140,
+                            ticks: {
+                                stepSize: 10
+                            },
+                            title: {
+                                display: true,
+                                text: "혈압 (mmHg)"
+                            },
+                            grid: {
+                                display: true,
+                                color: 'rgba(0,0,0,0.15)', // 충분히 보이는 색
+                                lineWidth: 1, 
+                            }
+                            ,
+                            border: {
+                                dash: [5,5]
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script>
+        let calendar;
+
+        const initCalendar = () => {
+
+            const calendarEl = document.getElementById('calendar');
+
+            calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                height:'100%',
+                slotEventOverlap: false,
+                allDaySlot: false,
+                dayMaxEvents: 2,
+                locale: 'ko-kr',
+                dayHeaderFormat: { weekday: 'short' },
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: false
+                },
+                eventContent: (arg) => {
+                    const { event, timeText } = arg;
+                    return {
+                        html: `<span class="event-row">${timeText || ''} ${event._def.title}</span>`
+                    }
+                },
+                moreLinkContent: (arg) => `+${arg.num}건`,
+                dateClick,
+            });
+
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-01 14:30',
+                end: '2026-02-01 15:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-01 16:30',
+                end: '2026-02-01 17:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-01 20:30',
+                end: '2026-02-01 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-09 20:30',
+                end: '2026-02-09 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-09 20:30',
+                end: '2026-02-09 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-09 20:30',
+                end: '2026-02-09 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-17 20:30',
+                end: '2026-02-17 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-17 20:30',
+                end: '2026-02-17 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-17 20:30',
+                end: '2026-02-17 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-22 20:30',
+                end: '2026-02-22 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-22 20:30',
+                end: '2026-02-22 21:30',
+            });
+            calendar.addEvent({
+                title: '(아름다운)김철수',
+                start: '2026-02-22 20:30',
+                end: '2026-02-22 21:30',
+            });
+
+            calendar.render();
+        }
+
+        
+        const dateClick = info => {
+            console.log(info);
+            document.querySelector('#detailDialog').classList.add('on');
+        }
+    </script>
+
+    <script>
+        /**
+         * 라이브러리: vanillajs-datepicker
+         * 홈페이지: https://mymth.github.io/vanillajs-datepicker
+         * Nodejs install: npm install --save-dev vanillajs-datepicker 
+         **/
+
+         document.querySelectorAll('.bg-ico-calendar').forEach(el => {
+            new Datepicker(el, {
+                autohide: true
+            }); 
+         });
+    </script>
+
+    <script>
+        /**
+         * 메뉴 이동
+         **/
+        document.querySelector('#topMenu').onclick = e => {
+            const menu = e.target.closest('.box');
+
+            if (!menu) {
+                return;
+            }
+
+            
+            const { menu: selectMenu } = menu.dataset;
+
+            document.querySelectorAll('.dashboard-set .summary-set > .box-set .box.active').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.dashboard-set > section.active').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.dashboard-set .summary-set > .box-set .box[data-menu="${selectMenu}"]`).forEach(el => el.classList.add('active'));
+            document.querySelectorAll(`.dashboard-set > section[data-menu="${selectMenu}"]`).forEach(el => el.classList.add('active'));
+        }
+
+        /**
+         * 탭 이동
+         **/
+        document.querySelector('#tabBtn').onclick = e => {
+            const btn = e.target.closest('i');
+
+            if (!btn) {
+                return;
+            }
+
+            const { tab: selectTab } = btn.dataset;
+
+            document.querySelectorAll('.tab-set .active').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.tab-set *[data-tab="${selectTab}"]`).forEach(el => el.classList.add('active'));
+
+            if (selectTab === '2') {
+                initCalendar();
+            }
+        }
+
+        /**
+         * 생체 데이터 다이얼로그
+         **/
+        const openHealthDialog = () => {
+            document.querySelector('#healthDialog').classList.add('on');
+            initChart();
+        }
+
+        /**
+         * 생체 데이터 다이얼로그 차트 버튼
+         **/
+        document.querySelector('#chartBtn').onclick = e => {
+            const btn = e.target.closest('button');
+
+            if (!btn) {
+                return;
+            }
+
+            document.querySelectorAll('#chartBtn button').forEach(el => el.classList.remove('active'))
+            btn.classList.add('active');
+
+        }
+
+        /**
+         * 미결제 다이얼로그
+         **/
+        const goPayment = () => {
+            document.querySelector('#paymentDialog').classList.add('on');
+        }
+
+        /**
+         * 미수령 다이얼로그
+         **/
+        const goCollect = () => {
+            document.querySelector('#collectDialog').classList.add('on');
+        }
+    </script>
+</body>
+</html>

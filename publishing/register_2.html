@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html class="no-js" lang="ko">
+<head>
+    <title>스마트경로당 - 도우미</title>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="language" content="ko">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- style -->
+    <link rel="stylesheet" type="text/css" href="resource/css/style.css" />
+
+    <!-- signature_pad -->
+    <script src="https://cdn.jsdelivr.net/npm/signature_pad@5.0.10/dist/signature_pad.umd.min.js"></script>
+
+</head>
+
+<body>
+    <div class="header-set">
+        <header>
+            <div class="logo"></div>
+        </header>
+    </div>
+    <main>
+        <div class="register-set">
+            <ul class="stepper">
+                <li>
+                    <span class="text-sm">STEP 1</span>
+                    <span class="text-lg">약관 동의</span>
+                </li>
+                <li class="current">
+                    <span class="text-sm">STEP 3</span>
+                    <span class="text-lg">얼굴 인식 등록</span>
+                </li>
+            </ul>
+            <section>
+                <div class="agree-content">
+                    <h6>약 대리수령 동의</h6>
+                    <span class="text-lg"><b>김영희</b>은(는) 스마트경로당 연계 비대면 진료 사업과 관련하여<br/>[ 비대면 진료 시범사업 지침 ]에 따라 가입된 모든 환자에게 대리인으로서<br/>의약품 대리수령을 위임받고 이에 동의 합니다.</span>
+                </div>
+                <div class="input-set sm">
+                    <label>약 대리수령 pin 코드(4자리)</label>
+                    <input type="text">
+                </div>
+                <div class="user-signature">
+                    <span>대리인 성명 이춘삼</span>
+                    <a href="javascript:goSig()">서명하기</a>
+                </div>
+                <div class="button-set">
+                    <button class="btn-lg" onclick="location.href='./register_3.html';">다음</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="dialog-set md-lg auto-height no-pd bg-dark" id="sigDialog">
+        <div class="dialog-bg"></div>
+        <div class="dialog">
+            <div class="dialog-head border">
+                <h6>서명</h6>
+                <button onclick="this.closest('.dialog-set').classList.remove('on');"></button>
+            </div>
+            <div class="dialog-body">
+                <div class="signature-set">
+                    <label>서명</label>
+                    <div class="canvas empty">
+                        <canvas id="signature"></canvas>
+                    </div>
+                    <div class="button-set">
+                        <button class="btn-white" onclick="clearSig()">지우기</button>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-footer flex-end">
+                <div class="button-set">
+                    <button class="btn-lg" onclick="completeSig()">확인</button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <script>
+        /**
+         * signature_pad
+         * GIT: https://github.com/szimek/signature_pad
+         * Nodejs: npm install --save signature_pad
+         **/
+        let signaturePad = null;
+        let targetCanvas = null;
+        
+        document.querySelector('.canvas').addEventListener('mousedown', (e) => {
+            e.target.closest('.canvas').classList.remove('empty');
+        })
+
+        const initPad = () => {
+            const canvas = document.querySelector("#signature");
+            const { width, height } = canvas.getBoundingClientRect();
+            canvas.width = width;
+            canvas.height = height;
+            signaturePad = new SignaturePad(canvas);
+            document.querySelector('.canvas').classList.add('empty');
+        }
+
+        const clearSig = () => {
+            signaturePad.clear();
+            document.querySelector('.canvas').classList.add('empty');
+        }
+
+        const completeSig = () => {
+            // const img = new Image();
+            // img.src = signaturePad.toDataURL();
+
+            // img.onload = () => {
+            //     targetCanvas.width = img.width;
+            //     targetCanvas.height = img.height;
+            //     targetCanvas.getContext('2d').drawImage(img, 0, 0)
+            // }
+            
+            document.querySelector('#sigDialog').classList.remove('on');
+        }
+
+        const goSig = (element) => {
+            document.querySelector('#sigDialog').classList.add('on');
+            initPad();
+        }
+    </script>
+
+    <script></script>
+</body>
+</html>
