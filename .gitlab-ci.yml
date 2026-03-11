@@ -1,0 +1,40 @@
+stages: [deploy]
+
+deploy_dev:
+  stage: deploy
+  tags: [web-nurse-dev]
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+
+  variables:
+    DEPLOY_DIR: "/opt/web-nurse"
+    NVM_DIR: "/home/gitlab-runner/.nvm"
+    # Nuxt3 generate 산출물 (기본 권장)
+    BUILD_DIR: ".output/public"
+
+  script:
+    - set -e
+
+    # nvm 로드
+    - . "$NVM_DIR/nvm.sh"
+
+    # Node 20 고정
+    - nvm use 20
+    - node -v
+    - npm -v
+    - pm2 -v || true
+
+    - echo "== install & generate =="
+    - npm install
+    - npm run generate
+
+    - echo "== verify output =="
+    - test -d "$BUILD_DIR"
+    - ls -al "$BUILD_DIR" | head -n 30
+
+    - echo "== deploy rsync =="
+    - mkdir -p "$DEPLOY_DIR"
+    - rsync -a --delete "$BUILD_DIR"/ "$DEPLOY_DIR"/
+
+  after_script:
+    - ls -al "$DEPLOY_DIR" | head -n 30 || true
