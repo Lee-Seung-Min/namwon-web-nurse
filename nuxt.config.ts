@@ -16,6 +16,7 @@ export default defineNuxtConfig({
   },
 
   app: {
+    baseURL: '/nurse/',
     head: {
       title: '스마트경로당 - 방문 간호사',
       meta: [
